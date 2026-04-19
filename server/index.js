@@ -1,14 +1,11 @@
 import express from 'express';
-// Importing CORS middleware to enable Cross-Origin Resource Sharing
 import cors from 'cors';
-// Importing routes for Stable Diffusion API from a separate file
 import sdRoutes from './routes/stablediffusion.routes.js';
 
 import dotenv from 'dotenv';
 
-dotenv.config(); // Load environment variables from .env file
+dotenv.config();
 
-// Creating an instance of an Express application
 const app = express();
 const port = 8080;
 

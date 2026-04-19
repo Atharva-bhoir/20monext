@@ -35,25 +35,25 @@ export const FilterTabs = [
     helperText: "Texture",
   },
 ];
-export const modelTabs = [ // Limit helpertext length to 6-7 characters
+export const modelTabs = [
   {
     name: "tshirt",
-    icon: logoShirt, // TODO: change to tshirt icon
+    icon: logoShirt,
     helperText: "T-Shirt",
   },
   {
     name: "poloShirt",
-    icon: poloShirt, // TODO: change to poloShirt icon
+    icon: poloShirt,
     helperText: "Polo",
   },
   {
     name: 'mug',
-    icon: mug, // TODO: change to mug icon
+    icon: mug,
     helperText: "Mug",
   },
   {
     name: 'diary',
-    icon: diary, // TODO: change to diary icon
+    icon: diary,
     helperText: 'Diary',
   }
 ];

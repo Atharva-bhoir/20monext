@@ -20,14 +20,14 @@ const Customizer = ({ mouseMovement, handleMouseMove }) => {
         logoShirt: true,
         stylishShirt: false,
     });
-    // Use same key name as set in modelTabs in constants
     const [activeModelTab, setActiveModelTab] = useState({
         tshirt: true,
         poloShirt: false,
     });
 
-    //show tab content based on active tab
     const generateTabContent = () => {
+        console.log(activeEditorTab);
+        // swtich case taklay manje jo user button var click karel tasa toh function call hoto ani tyatun component return hota 
         switch (activeEditorTab) {
             case "colorpicker":
                 return <ColorPicker />;
@@ -53,6 +53,7 @@ const Customizer = ({ mouseMovement, handleMouseMove }) => {
                 return null;
         }
     }
+
     const handleMouseSubmit = () => {
         handleMouseMove();
         setActiveEditorTab("");
@@ -63,7 +64,7 @@ const Customizer = ({ mouseMovement, handleMouseMove }) => {
         try {
             setGeneratingImg(true);
 
-            const response = await fetch("http://localhost:8080/api/v1/sdapi", {
+            const response = await fetch("http://localhost:8080/api/v1/sdapi", {  //api call kela backend la
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -74,7 +75,6 @@ const Customizer = ({ mouseMovement, handleMouseMove }) => {
             if (response) {
                 const data = await response.json();
                 const imageData = data.photo;
-                // handleDecals(type, `data:image/png;base64,${imageData}`)
                 handleDecals(type, `${imageData}`)
             }
 
@@ -95,6 +95,8 @@ const Customizer = ({ mouseMovement, handleMouseMove }) => {
         }
     }
     const handleActiveFilterTab = (tabName) => {
+        console.log("tabname:", tabName);
+
         switch (tabName) {
             case 'logoShirt':
                 state.isLogoTexture = !activeFilterTab[tabName]
@@ -115,6 +117,8 @@ const Customizer = ({ mouseMovement, handleMouseMove }) => {
             }
         })
     }
+
+    // local fileupload sathi
     const readFile = (type) => {
         reader(file)
             .then((res) => {
@@ -122,7 +126,7 @@ const Customizer = ({ mouseMovement, handleMouseMove }) => {
                 setActiveEditorTab("")
             })
     }
-
+    //models tab madhe konta model select kela aahe te handle karaycha function
     const handleChangeModel = (model) => {
         setActiveModelTab({
             ...Object.fromEntries(Object.keys(activeModelTab).map(name => [name, name === model])),
